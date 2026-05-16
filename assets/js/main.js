@@ -3,6 +3,9 @@
 (function () {
   'use strict';
 
+  /* Track Page Visit */
+  fetch(`track.php?url=${encodeURIComponent(window.location.href)}`).catch(() => {});
+
   /* Mobile menu toggle */
   const toggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
@@ -49,17 +52,34 @@
     reveals.forEach(el => el.classList.add('visible'));
   }
 
-  /* Simple contact form handler (client-side only) */
+  /* Contact form handler (Saves to SQLite) */
   const form = document.querySelector('form[data-contact]');
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const status = form.querySelector('.form-status');
-      if (status) {
-        status.textContent = 'Thanks! Your message has been received. We will reach out within one business day.';
-        status.style.color = 'var(--c-success)';
-      }
-      form.reset();
+      
+      const payload = {
+        name: form.querySelector('#name') ? form.querySelector('#name').value : '',
+        email: form.querySelector('#email') ? form.querySelector('#email').value : '',
+        phone: form.querySelector('#phone') ? form.querySelector('#phone').value : '',
+        requirement: (form.querySelector('#message') ? form.querySelector('#message').value : '') + " | Service: " + (form.querySelector('#service') ? form.querySelector('#service').value : '') + " | Budget: " + (form.querySelector('#budget') ? form.querySelector('#budget').value : ''),
+        source: 'Contact Form'
+      };
+
+      fetch('save_lead.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        if (status) {
+          status.textContent = 'Thanks! Your message has been safely saved. We will reach out within one business day.';
+          status.style.color = 'var(--c-success)';
+        }
+        form.reset();
+      }).catch(err => {
+        console.error("Failed to save lead:", err);
+      });
     });
   }
 
@@ -133,6 +153,19 @@
         chatState.req = text;
         chatState.step = 0; // Reset
         
+        // Save to SQLite via PHP
+        fetch('save_lead.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: chatState.name,
+            email: chatState.email,
+            phone: chatState.phone,
+            requirement: chatState.req,
+            source: 'AI Chatbot'
+          })
+        }).catch(err => console.error("Failed to save lead:", err));
+
         // Analyze technology based on requirement
         let tech = "React.js and Node.js for a highly scalable full-stack application";
         const lowerReq = text.toLowerCase();

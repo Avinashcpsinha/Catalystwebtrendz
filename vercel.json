@@ -1,0 +1,27 @@
+{
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.6.0"
+    },
+    "*.php": {
+      "runtime": "vercel-php@0.6.0"
+    }
+  },
+  "routes": [
+    {
+      "src": "/admin.php",
+      "dest": "/admin.php"
+    },
+    {
+      "src": "/save_lead.php",
+      "dest": "/save_lead.php"
+    },
+    {
+      "src": "/track.php",
+      "dest": "/track.php"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}
