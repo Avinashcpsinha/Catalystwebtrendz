@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Software development illustration">
+  <defs>
+    <linearGradient id="sw-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="sw-card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sw-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <filter id="sw-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Glowing backdrop -->
+  <circle cx="400" cy="320" r="220" fill="#5b21b6" opacity="0.18" filter="url(#sw-glow)"/>
+  <circle cx="620" cy="180" r="140" fill="#f59e0b" opacity="0.12" filter="url(#sw-glow)"/>
+
+  <!-- Back code window -->
+  <g transform="translate(150 130)">
+    <rect width="380" height="240" rx="16" fill="url(#sw-card2)" opacity="0.45"/>
+    <circle cx="22" cy="22" r="5" fill="#ef4444" opacity="0.7"/>
+    <circle cx="40" cy="22" r="5" fill="#f59e0b" opacity="0.7"/>
+    <circle cx="58" cy="22" r="5" fill="#10b981" opacity="0.7"/>
+    <rect x="22" y="60" width="120" height="6" rx="3" fill="#fff" opacity="0.55"/>
+    <rect x="22" y="80" width="200" height="6" rx="3" fill="#fff" opacity="0.4"/>
+    <rect x="40" y="100" width="160" height="6" rx="3" fill="#f59e0b" opacity="0.7"/>
+    <rect x="40" y="120" width="180" height="6" rx="3" fill="#fff" opacity="0.4"/>
+    <rect x="22" y="140" width="100" height="6" rx="3" fill="#fff" opacity="0.55"/>
+    <rect x="40" y="160" width="220" height="6" rx="3" fill="#fff" opacity="0.4"/>
+  </g>
+
+  <!-- Front main code window -->
+  <g transform="translate(250 220)">
+    <rect width="420" height="280" rx="20" fill="url(#sw-card)"/>
+    <rect x="0" y="0" width="420" height="44" rx="20" fill="#000" opacity="0.18"/>
+    <circle cx="24" cy="22" r="6" fill="#ef4444"/>
+    <circle cx="46" cy="22" r="6" fill="#f59e0b"/>
+    <circle cx="68" cy="22" r="6" fill="#10b981"/>
+    <rect x="120" y="14" width="170" height="16" rx="8" fill="#fff" opacity="0.18"/>
+
+    <!-- code lines -->
+    <text x="24" y="80" font-family="monospace" font-size="14" fill="#a855f7">function</text>
+    <text x="100" y="80" font-family="monospace" font-size="14" fill="#fff">build</text>
+    <text x="148" y="80" font-family="monospace" font-size="14" fill="#f59e0b">(idea) {</text>
+    <text x="44" y="110" font-family="monospace" font-size="14" fill="#a855f7">return</text>
+    <text x="110" y="110" font-family="monospace" font-size="14" fill="#10b981">"shipped"</text>
+    <text x="180" y="110" font-family="monospace" font-size="14" fill="#fff">;</text>
+    <text x="24" y="140" font-family="monospace" font-size="14" fill="#f59e0b">}</text>
+
+    <rect x="24" y="170" width="80" height="8" rx="4" fill="#fff" opacity="0.45"/>
+    <rect x="24" y="190" width="200" height="8" rx="4" fill="#fff" opacity="0.25"/>
+    <rect x="24" y="210" width="160" height="8" rx="4" fill="#fff" opacity="0.25"/>
+    <rect x="24" y="230" width="120" height="8" rx="4" fill="#fff" opacity="0.45"/>
+
+    <!-- run button -->
+    <g transform="translate(330 220)">
+      <rect width="70" height="32" rx="16" fill="url(#sw-accent)"/>
+      <polygon points="22,10 22,22 34,16" fill="#fff"/>
+      <text x="40" y="21" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">RUN</text>
+    </g>
+  </g>
+
+  <!-- Floating brackets -->
+  <g font-family="monospace" font-weight="700" opacity="0.5">
+    <text x="100" y="120" font-size="60" fill="#a855f7">&#123;</text>
+    <text x="680" y="500" font-size="60" fill="#2563eb">&#125;</text>
+    <text x="60" y="450" font-size="40" fill="#f59e0b">&lt;/&gt;</text>
+  </g>
+
+  <!-- Floating cube/server -->
+  <g transform="translate(610 380)" opacity="0.85">
+    <rect width="80" height="60" rx="8" fill="url(#sw-card2)"/>
+    <circle cx="14" cy="12" r="3" fill="#10b981"/>
+    <rect x="24" y="9" width="48" height="3" rx="1.5" fill="#fff" opacity="0.4"/>
+    <rect x="24" y="20" width="48" height="3" rx="1.5" fill="#fff" opacity="0.4"/>
+    <rect x="24" y="31" width="48" height="3" rx="1.5" fill="#fff" opacity="0.4"/>
+    <rect x="24" y="42" width="48" height="3" rx="1.5" fill="#fff" opacity="0.4"/>
+  </g>
+</svg>

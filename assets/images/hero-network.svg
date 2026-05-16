@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Abstract digital network illustration">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#312e81" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0f0a3f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="orb2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <!-- Big glowing orbs -->
+  <circle cx="600" cy="180" r="120" fill="url(#orb)" opacity="0.25" filter="url(#glow)"/>
+  <circle cx="180" cy="420" r="100" fill="url(#orb2)" opacity="0.18" filter="url(#glow)"/>
+
+  <!-- Network connection lines -->
+  <g stroke="url(#line)" stroke-width="1.5" fill="none" opacity="0.6">
+    <path d="M120,140 Q400,80 680,200"/>
+    <path d="M150,300 Q380,250 660,330"/>
+    <path d="M180,460 Q420,500 700,440"/>
+    <path d="M250,100 Q300,330 220,520"/>
+    <path d="M520,90 Q600,300 540,510"/>
+    <path d="M680,150 Q740,340 660,480"/>
+  </g>
+
+  <!-- Nodes -->
+  <g fill="#a855f7" filter="url(#softglow)">
+    <circle cx="120" cy="140" r="6"/>
+    <circle cx="680" cy="200" r="8"/>
+    <circle cx="150" cy="300" r="5"/>
+    <circle cx="660" cy="330" r="7"/>
+    <circle cx="180" cy="460" r="6"/>
+    <circle cx="700" cy="440" r="5"/>
+    <circle cx="250" cy="100" r="4"/>
+    <circle cx="520" cy="90" r="6"/>
+    <circle cx="540" cy="510" r="5"/>
+  </g>
+
+  <g fill="#2563eb" filter="url(#softglow)">
+    <circle cx="400" cy="160" r="5"/>
+    <circle cx="380" cy="380" r="6"/>
+    <circle cx="220" cy="520" r="4"/>
+  </g>
+
+  <g fill="#f59e0b" filter="url(#softglow)">
+    <circle cx="320" cy="230" r="4"/>
+    <circle cx="600" cy="430" r="5"/>
+  </g>
+
+  <!-- Central focal orb -->
+  <g transform="translate(400 300)">
+    <circle r="80" fill="url(#orb)" opacity="0.35" filter="url(#glow)"/>
+    <circle r="50" fill="url(#orb)" opacity="0.6"/>
+    <circle r="30" fill="#fff" opacity="0.85"/>
+  </g>
+
+  <!-- Floating geometric shapes -->
+  <g opacity="0.5">
+    <rect x="100" y="80" width="22" height="22" rx="4" fill="none" stroke="#a855f7" stroke-width="1.5" transform="rotate(15 111 91)"/>
+    <rect x="660" y="80" width="28" height="28" rx="4" fill="none" stroke="#2563eb" stroke-width="1.5" transform="rotate(-20 674 94)"/>
+    <polygon points="120,520 135,500 150,520" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+    <circle cx="700" cy="540" r="14" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+  </g>
+
+  <!-- Star particles -->
+  <g fill="#fff" opacity="0.6">
+    <circle cx="70" cy="220" r="1.2"/>
+    <circle cx="160" cy="180" r="1"/>
+    <circle cx="280" cy="50" r="1.5"/>
+    <circle cx="430" cy="90" r="1"/>
+    <circle cx="560" cy="200" r="1.2"/>
+    <circle cx="730" cy="280" r="1"/>
+    <circle cx="60" cy="380" r="1"/>
+    <circle cx="200" cy="560" r="1.4"/>
+    <circle cx="380" cy="540" r="1.1"/>
+    <circle cx="620" cy="560" r="1"/>
+    <circle cx="750" cy="500" r="1.3"/>
+  </g>
+</svg>

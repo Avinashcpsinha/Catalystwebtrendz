@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:catalystwebtrendz.com)",
+      "Bash(mkdir -p \"c:\\\\xampp\\\\htdocs\\\\Claude\\\\Catalystwebtrendz\\\\assets\\\\css\" \"c:\\\\xampp\\\\htdocs\\\\Claude\\\\Catalystwebtrendz\\\\assets\\\\js\" \"c:\\\\xampp\\\\htdocs\\\\Claude\\\\Catalystwebtrendz\\\\assets\\\\images\" \"c:\\\\xampp\\\\htdocs\\\\Claude\\\\Catalystwebtrendz\\\\services\")",
+      "mcp__claude_ai_Huugingface__gr1_z_image_turbo_generate"
+    ],
+    "additionalDirectories": [
+      "c:\\xampp\\htdocs\\Claude\\Catalystwebtrendz\\assets"
+    ]
+  }
+}

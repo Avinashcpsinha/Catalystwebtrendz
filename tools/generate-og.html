@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Generate og-banner.png — Catalyst Web Trendz</title>
+<style>
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Inter, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; color: #0f172a; background: #f8fafc; }
+  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  p { color: #475569; line-height: 1.55; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(15,23,42,.06); margin-top: 1.5rem; }
+  ol li { margin-bottom: .5rem; }
+  button { background: linear-gradient(135deg, #5b21b6, #2563eb); color: #fff; border: 0; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: .95rem; }
+  button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(91,33,182,.3); }
+  button:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+  #preview { width: 100%; height: auto; border-radius: 12px; margin-top: 1rem; border: 1px solid #e2e8f0; }
+  .status { margin-top: 1rem; padding: .75rem 1rem; border-radius: 8px; background: #f1f5f9; font-size: .9rem; }
+  .status.ok { background: #ecfdf5; color: #065f46; }
+  .status.err { background: #fef2f2; color: #991b1b; }
+  code { background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-size: .85em; }
+</style>
+</head>
+<body>
+
+<h1>OG Banner → PNG converter</h1>
+<p>This one-click tool renders <code>og-banner.svg</code> to a high-resolution PNG (1200×630) suitable for social-share previews on Facebook, LinkedIn, WhatsApp and Twitter/X.</p>
+
+<div class="card">
+  <h2 style="font-size: 1.1rem; margin-bottom: .5rem;">How to use</h2>
+  <ol>
+    <li>Click <strong>Generate PNG</strong> below.</li>
+    <li>Click <strong>Download PNG</strong>, save the file as <code>og-banner.png</code> into <code>assets/images/</code>.</li>
+    <li>That's it — the site already references this filename, so social-share previews will start working immediately.</li>
+  </ol>
+  <button id="generateBtn">Generate PNG</button>
+  <a id="downloadLink" download="og-banner.png" style="display:none;"><button id="downloadBtn" style="margin-left: .5rem;">Download PNG ↓</button></a>
+  <div id="status" class="status" style="display:none;"></div>
+  <img id="preview" alt="Preview will appear here" style="display:none;" />
+</div>
+
+<div class="card">
+  <h2 style="font-size: 1.1rem; margin-bottom: .5rem;">Why a PNG copy?</h2>
+  <p>SVG works for browser favicons and modern sites, but most social platforms (Facebook, LinkedIn, WhatsApp, Slack) require raster formats (PNG or JPG) for link previews. Keeping both means: SVG everywhere on the site for crisp scaling, PNG only for the social meta tags.</p>
+</div>
+
+<script>
+const SVG_URL = '../assets/images/og-banner.svg';
+const W = 1200, H = 630;
+
+document.getElementById('generateBtn').addEventListener('click', async () => {
+  const status = document.getElementById('status');
+  const preview = document.getElementById('preview');
+  const btn = document.getElementById('generateBtn');
+  const dlLink = document.getElementById('downloadLink');
+
+  btn.disabled = true;
+  status.style.display = 'block';
+  status.className = 'status';
+  status.textContent = 'Loading SVG…';
+
+  try {
+    const res = await fetch(SVG_URL);
+    if (!res.ok) throw new Error('Could not load og-banner.svg (HTTP ' + res.status + ')');
+    const svgText = await res.text();
+
+    const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('Image failed to load'));
+      img.src = url;
+    });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#1e1b4b';
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+
+    const pngUrl = canvas.toDataURL('image/png');
+    preview.src = pngUrl;
+    preview.style.display = 'block';
+    dlLink.href = pngUrl;
+    dlLink.style.display = 'inline-block';
+
+    status.className = 'status ok';
+    status.textContent = '✓ PNG generated. Click "Download PNG" and save it as og-banner.png in assets/images/.';
+  } catch (err) {
+    status.className = 'status err';
+    status.textContent = '✗ ' + err.message + '. Make sure this file is opened via the local server (XAMPP), not file://.';
+    btn.disabled = false;
+  }
+});
+</script>
+
+<div class="floating-widget">
+  <div class="chat-window" id="aiChatWindow">
+    <div class="chat-header">
+      <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2c-.74 1.14-1.26 2.5-1.45 4H15.5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h3.95c-.19-1.5-.71-2.86-1.45-4a2 2 0 0 1 2-2Z"/><path d="M8 14h.01"/><path d="M16 14h.01"/></svg> Catalyst AI</h4>
+      <button class="close-btn" id="closeChat" aria-label="Close Chat">?</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg ai">Hi there! ?? I'm the Catalyst AI Assistant. I can answer questions about our digital marketing and engineering services. How can I help you today?</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+      <button id="sendChat" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+    </div>
+  </div>
+
+  <a href="https://wa.me/911141054980" target="_blank" rel="noopener" class="wa-btn" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <button class="chat-btn" id="aiChatBtn" aria-label="Open AI Chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </button>
+</div>
+</body>
+</html>
+
